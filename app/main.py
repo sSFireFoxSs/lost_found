@@ -8,7 +8,7 @@ import httpx
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app.routes import drafts, notices
+from app.routes import drafts, eval as eval_routes, notices
 from mcp_server.client import MCP_URL
 
 
@@ -34,4 +34,5 @@ async def lifespan(app):
 app = FastAPI(lifespan=lifespan)
 app.include_router(drafts.router)
 app.include_router(notices.router)
+app.include_router(eval_routes.router)               # 정답셋 평가 검토 (eval.html)
 app.mount("/", StaticFiles(directory="static", html=True))   # 화면: index.html, lost.html, lost_new.html (API 뒤에 둠)
