@@ -21,7 +21,7 @@ from pathlib import Path
 from PIL import Image
 from pillow_heif import register_heif_opener
 
-from agents.graph import after_verification, pool  # 실제 그래프와 같은 재추출 분기를 씀
+from agents.graph import after_verification  # 실제 그래프와 같은 재추출 분기를 씀 (DB 연결은 get_graph()에서만 열림)
 from agents.nodes import registration, verification
 
 GOLDEN = Path("data/eval/golden")
@@ -153,7 +153,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    finally:
-        pool.close()                               # agents.graph가 연 DB 연결 풀을 닫아야 끝날 때 스레드 경고가 안 남
+    main()
